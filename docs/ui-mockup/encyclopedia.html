@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹦鹉乐园 - 鹦鹉百科</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#ECFDF5', 100: '#D1FAE5', 200: '#A7F3D0', 300: '#6EE7B7', 400: '#34D399', 500: '#10B981', 600: '#059669', 700: '#047857' },
+            accent: { 50: '#FFF7ED', 100: '#FFEDD5', 200: '#FED7AA', 300: '#FDBA74', 400: '#FB923C', 500: '#F97316', 600: '#EA580C' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Noto Sans SC', sans-serif; background: #FAFAF5; }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+    .star { color: #F59E0B; }
+    .star-empty { color: #D1D5DB; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- 导航（同首页） -->
+  <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center text-white text-xl">🦜</div>
+          <span class="text-xl font-bold text-gray-800">鹦鹉乐园</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium text-sm transition">首页</a>
+          <a href="encyclopedia.html" class="px-4 py-2 rounded-lg text-primary-600 bg-primary-50 font-medium text-sm">百科</a>
+          <a href="forum.html" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium text-sm transition">论坛</a>
+          <a href="chat.html" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium text-sm transition">聊天</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center bg-gray-100 rounded-full px-4 py-2 gap-2">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" placeholder="搜索鹦鹉品种..." class="bg-transparent text-sm text-gray-600 outline-none w-40">
+          </div>
+          <button class="relative p-2 text-gray-500 hover:text-primary-600 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </button>
+          <a href="profile.html" class="w-9 h-9 bg-gradient-to-br from-primary-400 to-accent-400 rounded-full flex items-center justify-center text-white text-sm font-bold">鹦</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 页面主体 -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- 面包屑 + 标题 -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-gray-400 mb-3">
+        <a href="index.html" class="hover:text-primary-600">首页</a>
+        <span>/</span>
+        <span class="text-gray-600">鹦鹉百科</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">鹦鹉百科</h1>
+          <p class="text-gray-500 mt-1">探索 156 个鹦鹉品种的奇妙世界</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div class="flex flex-wrap items-center gap-3 mb-8">
+      <button class="px-4 py-2 bg-primary-500 text-white rounded-full text-sm font-medium">全部</button>
+      <button class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:border-primary-300 hover:text-primary-600 transition">🐦 小型鹦鹉</button>
+      <button class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:border-primary-300 hover:text-primary-600 transition">🦜 中型鹦鹉</button>
+      <button class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:border-primary-300 hover:text-primary-600 transition">🦅 大型鹦鹉</button>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="text-sm text-gray-400">排序：</span>
+        <select class="bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-600 outline-none">
+          <option>最受欢迎</option>
+          <option>按名称</option>
+          <option>难度最低</option>
+          <option>最新更新</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 品种列表 -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+
+      <!-- 玄凤鹦鹉 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-yellow-100 via-orange-50 to-amber-100 flex items-center justify-center text-8xl relative">
+          🦜
+          <div class="absolute top-4 right-4 px-3 py-1 bg-white/80 backdrop-blur rounded-full">
+            <span class="text-sm font-bold text-accent-600">🌟 热门</span>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 bg-accent-100 text-accent-700 rounded-full text-xs font-medium">中型</span>
+          </div>
+          <h3 class="font-bold text-gray-800 text-xl mb-1">玄凤鹦鹉</h3>
+          <p class="text-xs text-gray-400 italic mb-3">Nymphicus hollandicus</p>
+
+          <!-- 指标 -->
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">📏</div>
+              <div class="text-xs text-gray-500 mt-1">约30cm</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">⏳</div>
+              <div class="text-xs text-gray-500 mt-1">15-20年</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">🎯</div>
+              <div class="text-xs text-gray-500 mt-1">难度 ⭐⭐</div>
+            </div>
+          </div>
+
+          <!-- 属性条 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">噪音等级</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">互动性</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">亲人程度</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 虎皮鹦鹉 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-green-100 via-emerald-50 to-lime-100 flex items-center justify-center text-8xl relative">
+          🐦
+          <div class="absolute top-4 right-4 px-3 py-1 bg-white/80 backdrop-blur rounded-full">
+            <span class="text-sm font-bold text-green-600">⭐ 新手推荐</span>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 bg-primary-100 text-primary-700 rounded-full text-xs font-medium">小型</span>
+          </div>
+          <h3 class="font-bold text-gray-800 text-xl mb-1">虎皮鹦鹉</h3>
+          <p class="text-xs text-gray-400 italic mb-3">Melopsittacus undulatus</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">📏</div>
+              <div class="text-xs text-gray-500 mt-1">约18cm</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">⏳</div>
+              <div class="text-xs text-gray-500 mt-1">5-8年</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">🎯</div>
+              <div class="text-xs text-gray-500 mt-1">难度 ⭐</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">噪音等级</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">互动性</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">亲人程度</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 桃面牡丹鹦鹉 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-pink-100 via-rose-50 to-red-100 flex items-center justify-center text-8xl relative">
+          🦜
+          <div class="absolute top-4 right-4 px-3 py-1 bg-white/80 backdrop-blur rounded-full">
+            <span class="text-sm font-bold text-pink-600">❤️ 成对饲养</span>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 bg-pink-100 text-pink-700 rounded-full text-xs font-medium">小型</span>
+          </div>
+          <h3 class="font-bold text-gray-800 text-xl mb-1">桃面牡丹鹦鹉</h3>
+          <p class="text-xs text-gray-400 italic mb-3">Agapornis roseicollis</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">📏</div>
+              <div class="text-xs text-gray-500 mt-1">约15cm</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">⏳</div>
+              <div class="text-xs text-gray-500 mt-1">10-15年</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">🎯</div>
+              <div class="text-xs text-gray-500 mt-1">难度 ⭐⭐</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">噪音等级</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">互动性</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">亲人程度</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 小太阳鹦鹉 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 flex items-center justify-center text-8xl relative">
+          🦜
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full text-xs font-medium">中小型</span>
+          </div>
+          <h3 class="font-bold text-gray-800 text-xl mb-1">小太阳鹦鹉</h3>
+          <p class="text-xs text-gray-400 italic mb-3">Pyrrhura molinae</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">📏</div>
+              <div class="text-xs text-gray-500 mt-1">约25cm</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">⏳</div>
+              <div class="text-xs text-gray-500 mt-1">20-30年</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">🎯</div>
+              <div class="text-xs text-gray-500 mt-1">难度 ⭐⭐⭐</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">噪音等级</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">互动性</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">亲人程度</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 太平洋鹦鹉 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-blue-100 via-sky-50 to-cyan-100 flex items-center justify-center text-8xl relative">
+          🐦
+          <div class="absolute top-4 right-4 px-3 py-1 bg-white/80 backdrop-blur rounded-full">
+            <span class="text-sm font-bold text-blue-600">🏠 公寓适合</span>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">迷你型</span>
+          </div>
+          <h3 class="font-bold text-gray-800 text-xl mb-1">太平洋鹦鹉</h3>
+          <p class="text-xs text-gray-400 italic mb-3">Forpus coelestis</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">📏</div>
+              <div class="text-xs text-gray-500 mt-1">约12cm</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">⏳</div>
+              <div class="text-xs text-gray-500 mt-1">15-20年</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">🎯</div>
+              <div class="text-xs text-gray-500 mt-1">难度 ⭐⭐</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">噪音等级</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">互动性</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">亲人程度</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 费氏牡丹鹦鹉 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-purple-100 via-violet-50 to-indigo-100 flex items-center justify-center text-8xl">
+          🦜
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">小型</span>
+          </div>
+          <h3 class="font-bold text-gray-800 text-xl mb-1">费氏牡丹鹦鹉</h3>
+          <p class="text-xs text-gray-400 italic mb-3">Agapornis fischeri</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">📏</div>
+              <div class="text-xs text-gray-500 mt-1">约14cm</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">⏳</div>
+              <div class="text-xs text-gray-500 mt-1">10-15年</div>
+            </div>
+            <div class="text-center p-2 bg-gray-50 rounded-lg">
+              <div class="text-lg">🎯</div>
+              <div class="text-xs text-gray-500 mt-1">难度 ⭐⭐</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">噪音等级</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">互动性</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">亲人程度</span>
+              <div class="flex gap-0.5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 百科详情示例区域 ===== -->
+    <div class="border-t-4 border-primary-500 pt-12 mt-8">
+      <div class="text-center mb-8">
+        <span class="px-4 py-1.5 bg-primary-100 text-primary-700 rounded-full text-sm font-medium">📖 详情页示例</span>
+        <h2 class="text-2xl font-bold text-gray-800 mt-4">玄凤鹦鹉 详情页</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <!-- 顶部大图 -->
+        <div class="h-64 md:h-80 bg-gradient-to-br from-yellow-200 via-orange-100 to-amber-200 flex items-center justify-center text-[140px] relative">
+          🦜
+          <div class="absolute bottom-4 right-4 flex gap-2">
+            <button class="px-4 py-2 bg-white/80 backdrop-blur rounded-lg text-sm font-medium text-gray-700 hover:bg-white transition">📸 图集 (24)</button>
+            <button class="px-4 py-2 bg-white/80 backdrop-blur rounded-lg text-sm font-medium text-gray-700 hover:bg-white transition">🎬 视频 (6)</button>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="grid lg:grid-cols-3 gap-8">
+            <!-- 左侧主内容 -->
+            <div class="lg:col-span-2">
+              <div class="flex items-center gap-3 mb-4">
+                <h1 class="text-3xl font-bold text-gray-800">玄凤鹦鹉</h1>
+                <span class="px-3 py-1 bg-accent-100 text-accent-600 rounded-full text-sm font-medium">🌟 最受欢迎</span>
+              </div>
+              <p class="text-gray-400 italic mb-6">Nymphicus hollandicus · 又名：鸡尾鹦鹉、卡美鹦鹉</p>
+
+              <!-- 简介 -->
+              <div class="mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
+                  <span class="w-1 h-6 bg-primary-500 rounded-full"></span>
+                  简介
+                </h2>
+                <p class="text-gray-600 leading-relaxed">
+                  玄凤鹦鹉是最受欢迎的宠物鸟之一，原产于澳大利亚。它们以温顺的性格、优美的冠羽和独特的橙色脸颊斑而著称。玄凤鹦鹉聪明好学，能学会多种口哨曲调，是非常理想的家庭伴侣鸟。它们的社交需求较高，喜欢与人互动，如果长时间独处可能会产生行为问题。
+                </p>
+              </div>
+
+              <!-- 习性特征 -->
+              <div class="mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
+                  <span class="w-1 h-6 bg-primary-500 rounded-full"></span>
+                  习性特征
+                </h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 bg-primary-50 rounded-xl">
+                    <div class="font-medium text-gray-800 mb-2">🎵 擅长学口哨</div>
+                    <p class="text-sm text-gray-600">雄性玄凤特别擅长学习旋律，能掌握多首曲子</p>
+                  </div>
+                  <div class="p-4 bg-accent-50 rounded-xl">
+                    <div class="font-medium text-gray-800 mb-2">💕 温顺亲人</div>
+                    <p class="text-sm text-gray-600">性格温顺，喜欢被抚摸头部和脸颊</p>
+                  </div>
+                  <div class="p-4 bg-blue-50 rounded-xl">
+                    <div class="font-medium text-gray-800 mb-2">😨 受惊反应</div>
+                    <p class="text-sm text-gray-600">受到惊吓时会出现"夜惊"现象，需注意夜间环境</p>
+                  </div>
+                  <div class="p-4 bg-yellow-50 rounded-xl">
+                    <div class="font-medium text-gray-800 mb-2">🌾 粉尘较多</div>
+                    <p class="text-sm text-gray-600">羽粉较多，对过敏体质者需注意</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 饲养要点 -->
+              <div class="mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
+                  <span class="w-1 h-6 bg-primary-500 rounded-full"></span>
+                  饲养要点
+                </h2>
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+                    <span class="text-xl">🏠</span>
+                    <div>
+                      <div class="font-medium text-gray-800">笼子要求</div>
+                      <p class="text-sm text-gray-600 mt-1">最小60×45×45cm，横向铁丝笼优于竖向。配备多根栖木和玩具。</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+                    <span class="text-xl">🥗</span>
+                    <div>
+                      <div class="font-medium text-gray-800">饮食搭配</div>
+                      <p class="text-sm text-gray-600 mt-1">优质混合粮为主，搭配新鲜蔬果（西兰花、胡萝卜、苹果等）。避免牛油果、巧克力、咖啡因。</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+                    <span class="text-xl">🌡️</span>
+                    <div>
+                      <div class="font-medium text-gray-800">环境温度</div>
+                      <p class="text-sm text-gray-600 mt-1">适宜温度18-28°C，避免冷风直吹。每天保证10-12小时睡眠。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 编辑/版本信息 -->
+              <div class="p-4 bg-gray-50 rounded-xl flex items-center justify-between text-sm text-gray-500">
+                <div class="flex items-center gap-4">
+                  <span>最后编辑：小鸟达人 · 2026-04-05</span>
+                  <span>版本：v12</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button class="px-3 py-1 bg-white border border-gray-200 rounded-lg hover:border-primary-300 text-xs">查看历史版本</button>
+                  <button class="px-3 py-1 bg-primary-500 text-white rounded-lg hover:bg-primary-600 text-xs">参与编辑</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右侧信息卡片 -->
+            <div class="space-y-6">
+              <!-- 基础信息 -->
+              <div class="bg-gray-50 rounded-2xl p-5">
+                <h3 class="font-bold text-gray-800 mb-4">基础信息</h3>
+                <div class="space-y-3">
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">体长</span>
+                    <span class="text-gray-800 font-medium">约30cm</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">体重</span>
+                    <span class="text-gray-800 font-medium">80-120g</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">寿命</span>
+                    <span class="text-gray-800 font-medium">15-20年</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">原产地</span>
+                    <span class="text-gray-800 font-medium">澳大利亚</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">分类</span>
+                    <span class="text-gray-800 font-medium">中型鹦鹉</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 评级 -->
+              <div class="bg-gray-50 rounded-2xl p-5">
+                <h3 class="font-bold text-gray-800 mb-4">综合评级</h3>
+                <div class="space-y-3">
+                  <div>
+                    <div class="flex justify-between text-sm mb-1">
+                      <span class="text-gray-500">饲养难度</span>
+                      <span class="text-xs text-gray-400">⭐⭐</span>
+                    </div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-primary-400 rounded-full" style="width: 40%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-1">
+                      <span class="text-gray-500">噪音等级</span>
+                      <span class="text-xs text-gray-400">⭐⭐⭐</span>
+                    </div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-accent-400 rounded-full" style="width: 60%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-1">
+                      <span class="text-gray-500">互动性</span>
+                      <span class="text-xs text-gray-400">⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-blue-400 rounded-full" style="width: 80%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-1">
+                      <span class="text-gray-500">亲人程度</span>
+                      <span class="text-xs text-gray-400">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-pink-400 rounded-full" style="width: 100%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 合规提示 -->
+              <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-5">
+                <div class="flex items-start gap-3">
+                  <span class="text-xl">⚠️</span>
+                  <div>
+                    <h3 class="font-bold text-yellow-800 text-sm mb-1">合规提示</h3>
+                    <p class="text-xs text-yellow-700 leading-relaxed">
+                      请通过正规渠道购买，确保来源合法。需持有合法来源证明及检疫证明。严禁捕捉、买卖野生鹦鹉。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-gray-400 py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+      © 2026 鹦鹉乐园 YingwuPark. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

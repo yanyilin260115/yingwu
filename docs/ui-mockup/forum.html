@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹦鹉乐园 - 社区论坛</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#ECFDF5', 100: '#D1FAE5', 200: '#A7F3D0', 300: '#6EE7B7', 400: '#34D399', 500: '#10B981', 600: '#059669', 700: '#047857' },
+            accent: { 50: '#FFF7ED', 100: '#FFEDD5', 200: '#FED7AA', 300: '#FDBA74', 400: '#FB923C', 500: '#F97316', 600: '#EA580C' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Noto Sans SC', sans-serif; background: #FAFAF5; }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- 导航 -->
+  <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center text-white text-xl">🦜</div>
+          <span class="text-xl font-bold text-gray-800">鹦鹉乐园</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium text-sm transition">首页</a>
+          <a href="encyclopedia.html" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium text-sm transition">百科</a>
+          <a href="forum.html" class="px-4 py-2 rounded-lg text-primary-600 bg-primary-50 font-medium text-sm">论坛</a>
+          <a href="chat.html" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium text-sm transition">聊天</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center bg-gray-100 rounded-full px-4 py-2 gap-2">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" placeholder="搜索帖子..." class="bg-transparent text-sm text-gray-600 outline-none w-40">
+          </div>
+          <button class="relative p-2 text-gray-500 hover:text-primary-600 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full text-white text-[10px] flex items-center justify-center">3</span>
+          </button>
+          <a href="profile.html" class="w-9 h-9 bg-gradient-to-br from-primary-400 to-accent-400 rounded-full flex items-center justify-center text-white text-sm font-bold">鹦</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- 面包屑 + 标题 -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <div class="flex items-center gap-2 text-sm text-gray-400 mb-3">
+          <a href="index.html" class="hover:text-primary-600">首页</a>
+          <span>/</span>
+          <span class="text-gray-600">社区论坛</span>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-800">社区论坛</h1>
+      </div>
+      <button class="px-5 py-2.5 bg-primary-500 text-white rounded-xl font-medium text-sm hover:bg-primary-600 transition shadow-lg shadow-primary-500/25 flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        发帖
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-4 gap-8">
+
+      <!-- 左侧板块列表 -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl p-4 shadow-sm sticky top-24">
+          <h3 class="font-bold text-gray-800 mb-3 px-2">板块分类</h3>
+          <div class="space-y-1">
+            <a href="#" class="flex items-center gap-3 p-3 bg-primary-50 text-primary-700 rounded-xl font-medium text-sm">
+              <span class="text-lg">🔥</span>
+              <span>全部帖子</span>
+              <span class="ml-auto text-xs bg-primary-200 text-primary-800 rounded-full px-2 py-0.5">8,420</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">📢</span>
+              <span>公告通知</span>
+              <span class="ml-auto text-xs text-gray-400">12</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">🐦</span>
+              <span>养鸟经验</span>
+              <span class="ml-auto text-xs text-gray-400">2,340</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">❓</span>
+              <span>新手求助</span>
+              <span class="ml-auto text-xs text-gray-400">1,860</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">📸</span>
+              <span>晒鸟日常</span>
+              <span class="ml-auto text-xs text-gray-400">3,120</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">🏥</span>
+              <span>健康医疗</span>
+              <span class="ml-auto text-xs text-gray-400">980</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">🛒</span>
+              <span>用品推荐</span>
+              <span class="ml-auto text-xs text-gray-400">650</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-50 text-gray-600 rounded-xl text-sm transition">
+              <span class="text-lg">💬</span>
+              <span>闲聊灌水</span>
+              <span class="ml-auto text-xs text-gray-400">1,458</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧帖子列表 -->
+      <div class="lg:col-span-3">
+
+        <!-- 排序/筛选 -->
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-2">
+            <button class="px-4 py-2 bg-primary-500 text-white rounded-lg text-sm font-medium">最新</button>
+            <button class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm font-medium hover:border-primary-300 transition">最热</button>
+            <button class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm font-medium hover:border-primary-300 transition">精华</button>
+          </div>
+        </div>
+
+        <!-- 置顶帖子 -->
+        <div class="bg-gradient-to-r from-primary-50 to-accent-50 border border-primary-200 rounded-xl p-5 mb-4 cursor-pointer card-hover">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">管</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1 flex-wrap">
+                <span class="px-2 py-0.5 bg-red-500 text-white rounded text-[10px] font-medium">📌 置顶</span>
+                <span class="px-2 py-0.5 bg-primary-500 text-white rounded text-[10px] font-medium">✨ 精华</span>
+                <span class="text-sm font-medium text-gray-800">管理员</span>
+                <span class="text-xs text-gray-400">· 3天前</span>
+              </div>
+              <h3 class="font-bold text-gray-800 text-lg">🎉 鹦鹉乐园社区公约 & 新手必读指南</h3>
+              <p class="text-sm text-gray-500 mt-1">欢迎来到鹦鹉乐园！在开始社区之旅前，请阅读本社区公约...</p>
+              <div class="flex items-center gap-4 mt-3 text-xs text-gray-400">
+                <span>❤️ 856</span>
+                <span>💬 123</span>
+                <span>👁️ 12.5k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 普通帖子列表 -->
+        <div class="space-y-3">
+
+          <!-- 帖子：带图片 -->
+          <div class="bg-white rounded-xl p-5 shadow-sm cursor-pointer card-hover">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">小</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <span class="text-sm font-medium text-gray-800">小鸟达人</span>
+                  <span class="px-2 py-0.5 bg-primary-100 text-primary-600 rounded-full text-[10px]">Lv.8 鸟神</span>
+                  <span class="px-2 py-0.5 bg-accent-100 text-accent-600 rounded-full text-[10px]">🐦 养鸟经验</span>
+                  <span class="text-xs text-gray-400">· 2小时前</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 text-base mb-2">玄凤鹦鹉新手入门指南，从零开始养一只快乐的凤宝 🦜</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-3">养了三年玄凤的经验分享，从选鸟、笼子布置、饮食搭配到训练互动，一篇文章搞定所有新手疑问...</p>
+
+                <!-- 图片预览 -->
+                <div class="flex gap-2 mb-3">
+                  <div class="w-24 h-24 bg-gradient-to-br from-yellow-100 to-orange-100 rounded-xl flex items-center justify-center text-3xl">🦜</div>
+                  <div class="w-24 h-24 bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl flex items-center justify-center text-3xl">🏠</div>
+                  <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-sky-100 rounded-xl flex items-center justify-center text-3xl relative">
+                    🥗
+                    <div class="absolute inset-0 bg-black/40 rounded-xl flex items-center justify-center text-white text-sm font-bold">+5</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4 text-xs text-gray-400">
+                    <span class="flex items-center gap-1 hover:text-red-500 cursor-pointer transition">❤️ 328</span>
+                    <span class="flex items-center gap-1 hover:text-blue-500 cursor-pointer transition">💬 56</span>
+                    <span>👁️ 2.4k</span>
+                  </div>
+                  <button class="text-xs text-gray-400 hover:text-primary-600 transition">⭐ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 帖子：晒鸟 -->
+          <div class="bg-white rounded-xl p-5 shadow-sm cursor-pointer card-hover">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">鹦</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <span class="text-sm font-medium text-gray-800">鹦鹉妈妈</span>
+                  <span class="px-2 py-0.5 bg-pink-100 text-pink-600 rounded-full text-[10px]">Lv.5 鸟友</span>
+                  <span class="px-2 py-0.5 bg-pink-100 text-pink-600 rounded-full text-[10px]">📸 晒鸟日常</span>
+                  <span class="text-xs text-gray-400">· 5小时前</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 text-base mb-2">我家牡丹终于学会站在手上了！激动分享 ❤️</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-3">经过两个月的耐心训练，我家的桃面牡丹终于不怕手了，还会主动飞过来站在手指上...</p>
+
+                <div class="flex gap-2 mb-3">
+                  <div class="w-32 h-24 bg-gradient-to-br from-pink-100 to-red-100 rounded-xl flex items-center justify-center text-4xl">🐦💕</div>
+                  <div class="w-32 h-24 bg-gradient-to-br from-rose-100 to-pink-100 rounded-xl flex items-center justify-center text-4xl">✋🐦</div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4 text-xs text-gray-400">
+                    <span class="flex items-center gap-1 text-red-500">❤️ 245</span>
+                    <span class="flex items-center gap-1">💬 38</span>
+                    <span>👁️ 1.8k</span>
+                  </div>
+                  <button class="text-xs text-gray-400 hover:text-primary-600 transition">⭐ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 帖子：求助 -->
+          <div class="bg-white rounded-xl p-5 shadow-sm cursor-pointer card-hover">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">新</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <span class="text-sm font-medium text-gray-800">养鸟新手小白</span>
+                  <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full text-[10px]">Lv.1 新鸟</span>
+                  <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full text-[10px]">❓ 新手求助</span>
+                  <span class="text-xs text-gray-400">· 30分钟前</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 text-base mb-2">虎皮鹦鹉不吃东西怎么办？刚买回来两天了 😢</h3>
+                <p class="text-sm text-gray-500 line-clamp-2">刚从花鸟市场带回来一只小虎皮，到家两天了几乎不怎么吃东西，一直缩在笼子角落，好担心...</p>
+
+                <div class="flex items-center justify-between mt-3">
+                  <div class="flex items-center gap-4 text-xs text-gray-400">
+                    <span>❤️ 12</span>
+                    <span class="text-primary-600 font-medium">💬 23 条回复</span>
+                    <span>👁️ 156</span>
+                  </div>
+                  <span class="px-2 py-0.5 bg-green-100 text-green-600 rounded-full text-[10px]">✅ 已解决</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 帖子：医疗 -->
+          <div class="bg-white rounded-xl p-5 shadow-sm cursor-pointer card-hover">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">医</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <span class="text-sm font-medium text-gray-800">鸟医小李</span>
+                  <span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-[10px]">✅ 专业认证</span>
+                  <span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-[10px]">🏥 健康医疗</span>
+                  <span class="px-2 py-0.5 bg-primary-100 text-primary-600 rounded-full text-[10px]">✨ 精华</span>
+                  <span class="text-xs text-gray-400">· 1天前</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 text-base mb-2">【科普】鹦鹉常见疾病预防与家庭急救知识汇总 🏥</h3>
+                <p class="text-sm text-gray-500 line-clamp-2">作为鸟类医生，整理了鹦鹉最容易出现的几种疾病及预防方法。包括：呼吸道感染、消化系统问题、羽毛疾病...</p>
+
+                <div class="flex items-center justify-between mt-3">
+                  <div class="flex items-center gap-4 text-xs text-gray-400">
+                    <span>❤️ 512</span>
+                    <span>💬 89</span>
+                    <span>👁️ 5.6k</span>
+                  </div>
+                  <button class="text-xs text-gray-400 hover:text-primary-600 transition">⭐ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 帖子：用品-->
+          <div class="bg-white rounded-xl p-5 shadow-sm cursor-pointer card-hover">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-violet-500 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">购</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <span class="text-sm font-medium text-gray-800">鸟用品测评师</span>
+                  <span class="px-2 py-0.5 bg-purple-100 text-purple-600 rounded-full text-[10px]">Lv.6 达人</span>
+                  <span class="px-2 py-0.5 bg-purple-100 text-purple-600 rounded-full text-[10px]">🛒 用品推荐</span>
+                  <span class="text-xs text-gray-400">· 2天前</span>
+                </div>
+                <h3 class="font-semibold text-gray-800 text-base mb-2">2026年鹦鹉笼推荐清单 | 6款热门鸟笼实测对比</h3>
+                <p class="text-sm text-gray-500 line-clamp-2">花了一个月对比测试了6款市面上热销的鹦鹉笼，从材质、空间、安全性、清洁方便程度全方位评测...</p>
+
+                <div class="flex items-center justify-between mt-3">
+                  <div class="flex items-center gap-4 text-xs text-gray-400">
+                    <span>❤️ 189</span>
+                    <span>💬 45</span>
+                    <span>👁️ 3.2k</span>
+                  </div>
+                  <button class="text-xs text-gray-400 hover:text-primary-600 transition">⭐ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 分页 -->
+        <div class="flex items-center justify-center gap-2 mt-8">
+          <button class="w-10 h-10 bg-primary-500 text-white rounded-lg text-sm font-medium">1</button>
+          <button class="w-10 h-10 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm hover:border-primary-300 transition">2</button>
+          <button class="w-10 h-10 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm hover:border-primary-300 transition">3</button>
+          <span class="text-gray-400">...</span>
+          <button class="w-10 h-10 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm hover:border-primary-300 transition">42</button>
+          <button class="px-4 h-10 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm hover:border-primary-300 transition">下一页 →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-gray-400 py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+      © 2026 鹦鹉乐园 YingwuPark. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
