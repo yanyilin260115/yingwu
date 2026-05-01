@@ -10,3 +10,4 @@ out
 *.log
 .DS_Store
 coverage
+apps/web/public/uploads

@@ -2,11 +2,14 @@ import { Server } from "socket.io";
 import { createServer } from "http";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+import { verifyConversationMember } from "./verify-member";
 
 dotenv.config({ path: "../../.env" });
 
 const PORT = parseInt(process.env.SOCKET_PORT || "3001", 10);
 const AUTH_SECRET = process.env.AUTH_SECRET || "dev-secret";
+const WEB_INTERNAL_URL =
+  process.env.WEB_INTERNAL_URL || process.env.BASE_URL || "http://localhost:3000";
 
 const httpServer = createServer();
 const io = new Server(httpServer, {
@@ -41,6 +44,15 @@ function isUserOnline(userId: string): boolean {
   return onlineUsers.has(userId);
 }
 
+async function assertMember(userId: string, conversationId: number): Promise<boolean> {
+  return verifyConversationMember({
+    userId,
+    conversationId,
+    webBaseUrl: WEB_INTERNAL_URL,
+    authSecret: AUTH_SECRET,
+  });
+}
+
 /* ===== JWT 认证中间件 ===== */
 io.use((socket, next) => {
   const token = socket.handshake.auth.token as string | undefined;
@@ -65,8 +77,12 @@ io.on("connection", (socket) => {
   setUserOnline(userId, socket.id);
   io.emit("user:online", { userId });
 
-  /* --- 加入会话房间 --- */
-  socket.on("conversation:join", (conversationId: number) => {
+  socket.on("conversation:join", async (conversationId: number) => {
+    const ok = await assertMember(userId, conversationId);
+    if (!ok) {
+      console.warn(`[拒绝加入] ${userId} -> conv:${conversationId}`);
+      return;
+    }
     const room = `conv:${conversationId}`;
     socket.join(room);
     console.log(`[加入房间] ${userId} -> ${room}`);
@@ -76,21 +92,24 @@ io.on("connection", (socket) => {
     socket.leave(`conv:${conversationId}`);
   });
 
-  /* --- 发送消息 --- */
   socket.on(
     "message:send",
-    (data: {
+    async (data: {
       conversationId: number;
       type: "text" | "image" | "voice";
       content?: string;
       mediaUrl?: string;
       mediaMeta?: Record<string, unknown>;
       replyToId?: number;
-      tempId: string; // 客户端临时 ID，用于消息确认
+      tempId: string;
     }) => {
+      const ok = await assertMember(userId, data.conversationId);
+      if (!ok) {
+        console.warn(`[拒绝发消息] ${userId} -> conv:${data.conversationId}`);
+        return;
+      }
       const room = `conv:${data.conversationId}`;
 
-      // 广播给房间内其他人
       socket.to(room).emit("message:new", {
         ...data,
         senderId: userId,
@@ -98,13 +117,13 @@ io.on("connection", (socket) => {
         createdAt: new Date().toISOString(),
       });
 
-      // 确认发送成功
       socket.emit("message:sent", { tempId: data.tempId });
     }
   );
 
-  /* --- 正在输入 --- */
-  socket.on("typing:start", (conversationId: number) => {
+  socket.on("typing:start", async (conversationId: number) => {
+    const ok = await assertMember(userId, conversationId);
+    if (!ok) return;
     socket.to(`conv:${conversationId}`).emit("typing:update", {
       userId,
       userName: socket.data.userName,
@@ -112,7 +131,9 @@ io.on("connection", (socket) => {
     });
   });
 
-  socket.on("typing:stop", (conversationId: number) => {
+  socket.on("typing:stop", async (conversationId: number) => {
+    const ok = await assertMember(userId, conversationId);
+    if (!ok) return;
     socket.to(`conv:${conversationId}`).emit("typing:update", {
       userId,
       userName: socket.data.userName,
@@ -120,18 +141,15 @@ io.on("connection", (socket) => {
     });
   });
 
-  /* --- 消息已读 --- */
-  socket.on(
-    "message:read",
-    (data: { conversationId: number; messageId: number }) => {
-      socket.to(`conv:${data.conversationId}`).emit("message:read", {
-        userId,
-        messageId: data.messageId,
-      });
-    }
-  );
+  socket.on("message:read", async (data: { conversationId: number; messageId: number }) => {
+    const ok = await assertMember(userId, data.conversationId);
+    if (!ok) return;
+    socket.to(`conv:${data.conversationId}`).emit("message:read", {
+      userId,
+      messageId: data.messageId,
+    });
+  });
 
-  /* --- 查询在线状态 --- */
   socket.on("user:checkOnline", (userIds: string[], callback: (result: Record<string, boolean>) => void) => {
     const result: Record<string, boolean> = {};
     for (const uid of userIds) {
@@ -140,25 +158,6 @@ io.on("connection", (socket) => {
     callback(result);
   });
 
-  /* --- 通知推送 --- */
-  socket.on(
-    "notification:send",
-    (data: { targetUserId: string; type: string; content: string; link?: string }) => {
-      const targetSockets = onlineUsers.get(data.targetUserId);
-      if (targetSockets) {
-        for (const sid of targetSockets) {
-          io.to(sid).emit("notification:new", {
-            type: data.type,
-            content: data.content,
-            link: data.link,
-            createdAt: new Date().toISOString(),
-          });
-        }
-      }
-    }
-  );
-
-  /* --- 断开连接 --- */
   socket.on("disconnect", (reason) => {
     console.log(`[断开] ${userId} (${socket.id}): ${reason}`);
     setUserOffline(userId, socket.id);
@@ -168,9 +167,9 @@ io.on("connection", (socket) => {
   });
 });
 
-/* ===== 启动 ===== */
 httpServer.listen(PORT, () => {
   console.log(`🦜 鹦鹉乐园 Socket.IO 实时服务`);
   console.log(`   端口: ${PORT}`);
   console.log(`   CORS: ${process.env.BASE_URL || "http://localhost:3000"}`);
+  console.log(`   Web 内部校验: ${WEB_INTERNAL_URL}`);
 });
